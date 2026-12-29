@@ -1,0 +1,8 @@
+SFToss32 v1.07 Beta 2 for Win32
+FTN mail tosser for Spitfire v3.7
+Recovers short and long text joined to
+CP1252 2 CHRS lines by a missing CR.
+Checks bodies before packet or ZIP import.
+Includes source and regression tests.
+Released December 29, 2026
+https://github.com/xbit44/SFToss32

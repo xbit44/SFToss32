@@ -1,0 +1,23 @@
+SFToss32 v1.07 - Zer0Net Live Field Record
+=============================================
+
+Outbound:
+* Local AKA: 911:1503/3
+* Hub: 911:1423/0
+* Packet-password state: none
+* AREA: 0N-TEST
+* SEEN-BY: 1503/3 1423/0
+* PATH: 1503/3
+* Bundle published only to the Zer0Net OUTDIR.
+
+Inbound:
+* A live hub packet addressed 911:1423/0 -> 911:1503/3 was accepted.
+* One inbound packet contained 257 messages and imported them into configured
+  Zer0Net conferences.
+* A returned local MSGID already present in conference 19 was detected and
+  skipped as a duplicate.
+* A later live message from the hub imported successfully into conference 17.
+* Processed bundles were moved to the configured processed directory.
+
+This completed the live Zer0Net outbound, hub acceptance, inbound bulk import,
+duplicate suppression, and return-message portions of the v1.07 field test.

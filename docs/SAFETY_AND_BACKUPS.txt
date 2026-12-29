@@ -1,0 +1,70 @@
+SFToss32 v1.07 Beta 2 - Safety and Backup Procedure
+===================================================
+
+BEFORE INSTALLING OR UPGRADING
+------------------------------
+
+1. Pause scheduled jobs and mailer pickup. Wait until callers are offline.
+2. Save the working program, SFTOSS32.CFG, UNKNOWN folder and TOSSER.LOG.
+3. Back up every node's SFMCONF.DAT and the complete MESSAGE directory.
+   Keep all .SIG files together with the corresponding PTR, DAT and IDX.
+4. Back up inbound, processed and outbound files. Keep original packets intact.
+5. Test on a copy. Use separate test paths in the CFG for every directory.
+
+FIRST-RUN CHECKLIST
+-------------------
+
+1. Confirm SFTOSS32.CFG contains the correct paths and FTN routing.
+2. Run SFTOSS32.EXE -check.
+3. Correct every ERROR before using -toss or -scan.
+4. Confirm no caller is active.
+5. Run one supervised -toss and review TOSSER.LOG.
+6. Run one supervised -scan with mailer pickup paused.
+7. Inspect the new packet or bundle before release.
+8. Run -check again before restoring automation.
+
+LOCKING AND CALLERS
+-------------------
+
+SFToss32 uses SFTOSS.BSY to prevent two instances from operating together. It
+also reads SFWHOSON.DAT before accessing Spitfire message bases. When a caller
+is active, SFToss32 waits and rechecks, then either continues after the caller
+logs off or aborts safely.
+
+Do not manually remove SFTOSS.BSY until you have confirmed that no SFTOSS32
+process is still running.
+
+WHEN A BUNDLE IS STILL IN INBOUND
+---------------------------------
+
+Check TOSSER.LOG before another toss. A retained file can contain messages
+that an older version already wrote. A move or disk error can also happen
+after writing mail. Do not assume the entire run was rolled back.
+
+A Beta 2 body preflight failure means no new messages were saved from that
+file on that attempt. Other files and earlier runs are independent.
+
+* For messages with a MSGID, SFToss32 looks in the conference's SFMSGxx.SIG.
+  A matching entry skips the message. Keep the current, readable .SIG file.
+* Messages without a MSGID cannot be identified reliably on replay. Check
+  the message base for prior imports before retrying. Work on copies and
+  keep automation paused if the result is uncertain.
+* A successful retry skips an existing MSGID even if an earlier version lost
+  part of its text. Compare the saved copy with your original packet.
+* If you roll back, restore a consistent snapshot. Reconcile mail that was
+  already sent or received before restoring automation.
+
+RECOVERY
+--------
+
+* A failed or blocked run should leave unsent Spitfire messages available for a
+  later scan.
+* Outbound publication is committed per link only after the bundle is complete.
+* Foreign-address inbound packets are left untouched.
+* Processed inbound bundles are moved only after successful processing when
+  KEEPPROCESSED is enabled.
+* UNKNOWN-area messages are deleted from UNKNOWN only after a successful later
+  Spitfire message-base commit.
+
+Keep TOSSER.LOG and the original packet or bundle when reporting a problem.
+Never publish a real packet password.

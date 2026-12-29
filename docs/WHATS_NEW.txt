@@ -1,0 +1,36 @@
+SFToss32 v1.07 Beta 2 - December 29, 2026
+=========================================
+
+INBOUND MAIL
+------------
+
+Some mail arrived without a carriage return between the CP1252 2 declaration
+and the first line of a message. Beta 1 could hide a short line or reject the
+message when the combined value exceeded 31 bytes.
+
+Beta 2 recognizes CP1252 2 followed by two or more spaces and printable ASCII
+text. It keeps every space and restores the text at that point in the body.
+TOSSER.LOG records a warning without copying the recovered text into the log.
+No change to SFTOSS32.CFG or the message-base format is required.
+
+RETRIES
+-------
+
+SFToss32 now checks every message body before importing from a packet or ZIP.
+If a body fails this check, the file stays in inbound and none of its messages
+are appended. Correct the cause before retrying.
+
+Already saved MSGIDs are still checked per conference. If a previous run wrote
+mail without a MSGID, read SAFETY_AND_BACKUPS.txt before replaying the file.
+
+Thanks to Stizzed for the report, example and suggested correction.
+
+OTHER v1.07 FEATURES
+--------------------
+
+* Legacy single-link and named multi-link configurations
+* Inbound destination checks and per-link packet passwords
+* Echomail routing by Net ID and NetMail routing by destination zone
+* Independent outbound directories and publication for each link
+* UNKNOWN storage and retry for unmapped areas
+* Same-net and cross-net SEEN-BY handling, node checks and instance locks

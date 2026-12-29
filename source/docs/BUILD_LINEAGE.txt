@@ -1,0 +1,38 @@
+SFToss32 v1.07 Beta 2 - Binary and Source Lineage
+=================================================
+
+December 29, 2026 - Beta 2 executable
+Size: 68,608 bytes
+SHA-256: d11d9547d1da93516b00d69518f10c001e06ef4fba2f252306f2b566d643759d
+Clang and LLD 17.0.6, Ubuntu focal LLVM packages, revision 6009708b4367.
+Rebuilt from the following Beta 1 release with CHRS and body preflight
+changes. See ../qa/QA_RESULTS.txt for the exact scope of Beta 2 testing.
+
+Beta 1 package SHA-256
+1aea5bb38e15bebf5c93ecc627bf62e9b6aed185dddd2f0cdcfe356f584d4dec
+Beta 1 source/src/SFTOSS32.C SHA-256
+24941667af098889933cd637f41860a0e0556a4e112e155eb1fed56cdfcf555b
+
+Public Beta 1 executable:
+Size: 68,096 bytes
+SHA-256: d12d7f079ad627b4b5e0c709c02ce8d7c233d99d4665559c07acbb2a877df7a7
+
+Field-tested predecessor:
+Label: Test Build 4
+Size: 68,096 bytes
+SHA-256: 837d8aafd5654998de6c55f2703d5faa58aba9fd11e65dd3b4ac319d0c3baed5
+
+Lineage:
+1. v1.06 clean-source compatibility established conventional source loading.
+2. v1.07 Parser Test 2 established named multi-link parsing and stack limits.
+3. Routing preflight validated ownership without writing.
+4. Test Build 3 passed live Fido inbound and separate Fido/Zer0 outbound routing.
+5. Packet inspection found a cross-net SEEN-BY abbreviation defect.
+6. Test Build 4 corrected only that SEEN-BY formatting rule.
+7. Test Build 4 passed Fido and Zer0 routing, Fido NetMail delivery, live Zer0
+   inbound bulk import/duplicate handling/return traffic, and node-lock tests.
+8. Beta 1 was rebuilt from the same source with only the internal build-label
+   macro changed from "Test Build 4" to "Beta 1".
+
+No binary injection is used. The supplied EXE is built conventionally from the
+included C/assembly source and build script.

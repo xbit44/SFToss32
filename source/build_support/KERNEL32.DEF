@@ -1,0 +1,10 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+DeleteFileA
+ExitProcess
+GetCommandLineA
+GetCurrentProcessId
+GetFileAttributesA
+GetModuleFileNameA
+SetConsoleCtrlHandler
+Sleep

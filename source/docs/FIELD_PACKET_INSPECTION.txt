@@ -1,0 +1,32 @@
+SFToss32 v1.07 Test Build 4 - Sanitized Packet Inspection Record
+=================================================================
+
+FidoNet combined outbound bundle
+--------------------------------
+Packet route: 1:105/46 -> 1:105/81
+Password state: set (value intentionally omitted)
+Messages: 2
+
+Message 1: NetMail
+* True destination: 1:105/44
+* Private attribute retained
+* No AREA, SEEN-BY or PATH
+* Delivered end-to-end and displayed on the receiving BBS
+
+Message 2: NET105CHAT echomail
+* AREA: NET105CHAT
+* Correct MSGID and REPLY
+* SEEN-BY: 105/46 81
+* PATH: 105/46
+
+Zer0Net outbound bundle
+-----------------------
+Packet route: 911:1503/3 -> 911:1423/0
+Password state: none; all eight packet-password bytes were zero
+AREA: 0N-TEST
+SEEN-BY: 1503/3 1423/0
+PATH: 1503/3
+Origin: 32-Bit BBS (911:1503/3)
+
+The original live packet files are intentionally not included because the
+FidoNet packet contains an active packet password.

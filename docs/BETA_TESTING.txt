@@ -1,0 +1,67 @@
+SFToss32 v1.07 Beta 2 - Testing and Bug Reports
+===============================================
+
+This is a public beta. Preserve the current working version until supervised
+inbound and outbound tests pass on your system.
+
+RECOMMENDED TEST
+----------------
+
+1. Pause automation and mailer pickup. Keep callers offline for the backup.
+2. Back up the program, CFG, UNKNOWN, inbound, outbound, every SFMCONF.DAT and
+   the full MESSAGE directory. Keep the .SIG files with the message base.
+3. Use a separate test directory with copies. Point every CFG path to a test
+   location, including WORKDIR, PROCESSEDDIR and each OUTDIR.
+4. Run SFTOSS32.EXE -check and confirm the banner shows v1.07 Beta 2.
+5. Confirm every link name, address, hub, OUTDIR, AREA count, NetMail zone, and
+   password state.
+6. Run one supervised -toss and review TOSSER.LOG.
+7. Pause mailer pickup, run one supervised -scan, and inspect the new bundle.
+8. Run -check again.
+9. Restore automation only after the results are clean.
+
+CHRS AND RETRIES
+----------------
+
+Use copies of the original bundles in an isolated inbound directory. Keep
+the originals unchanged. Start with a matched copy of the message base and
+its .SIG files. Record counts and check for messages already imported.
+
+* Check for a warning after -toss. Read the first line of each recovered
+  message and confirm its indentation and the next line.
+* Compare against the same mail with a normal line break on a fresh copy.
+* Replay only test mail with known MSGIDs. Look for duplicate skips and
+  confirm the message count stays the same.
+* Check the processed directory and review any files left in inbound.
+* A previous short line already lost from a saved message is not repaired
+  by replaying its MSGID. Keep the original packet for manual comparison.
+
+MULTI-LINK PASS CRITERIA
+------------------------
+
+* Each AREA belongs to exactly one named link.
+* Inbound packets select the link by exact destination AKA.
+* Echomail routes by SFMCONF.DAT Net ID/AREA tag.
+* NetMail routes by destination zone.
+* Each link writes only to its own OUTDIR.
+* No-password links omit PKTPW.
+* Missing or ambiguous routes fail closed.
+* Foreign-address packets remain untouched.
+* A caller or an existing SFTOSS.BSY prevents unsafe concurrent access.
+
+PLEASE INCLUDE IN A REPORT
+--------------------------
+
+* Windows version and whether it is 32-bit.
+* Legacy or multi-link CFG format.
+* Configured link names.
+* Results of -check, -toss, and -scan.
+* The relevant TOSSER.LOG section.
+* Whether inbound, outbound, NetMail, AreaFix, UNKNOWN retry, and node locking
+  worked.
+* Any loader error, crash, stale lock, routing surprise, packet rejection, or
+  message-base warning.
+
+Remove private text, names, paths and packet passwords from all examples.
+Do not post live packets, logs or CFG files.
+https://github.com/xbit44/SFToss32/issues

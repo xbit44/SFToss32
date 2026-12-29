@@ -1,0 +1,23 @@
+SFToss32 v1.07 Beta 2 - Field validation
+========================================
+
+Use a separate program directory and a private copy of the message base,
+configuration, UNKNOWN and mail folders. Keep automatic mail pickup off.
+Check every path in the copied CFG before running the EXE.
+
+1. Record Windows edition, service pack, architecture and EXE SHA-256.
+2. Run SFTOSS32.EXE -check. Confirm v1.07 Beta 2 and all expected routes.
+3. Run -toss with a copy of the affected bundle. Verify the warning,
+   indentation, complete first line, next line, conference and reply thread.
+4. Compare results with a known-good separated copy on a fresh test base.
+5. Retry a saved test packet with known MSGIDs. Confirm each existing ID
+   skips and the message base does not grow.
+6. Include a rejected body after a message without a MSGID in a separate
+   test packet. Verify two attempts leave the packet and base unchanged.
+7. Run -scan with mailer pickup paused. Inspect the intended output route,
+   SEEN-BY and NetMail destination before releasing any traffic.
+8. Run -check again. Review TOSSER.LOG and counts with the Sysop.
+
+Record each platform separately. The priorities are Windows XP SP2,
+Windows 7 SP1 and Windows 10, all 32-bit. Do not post real packets, message
+bodies or passwords in public issues. See TEST_PLAN.txt for broader tests.

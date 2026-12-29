@@ -1,0 +1,33 @@
+SFToss32 v1.07 Beta 1 - Project-Owner Field Validation
+============================================================
+
+Validated on the production Windows 7 SP1 32-bit Spitfire system using the
+Test Build 4 logic promoted into Beta 1:
+
+PASS: -check loaded 19 conferences and separate FIDONET and ZERONET links.
+PASS: FIDONET showed password=set; ZERONET showed password=none.
+PASS: All configured FTN message bases passed PTR/IDX/DAT inspection.
+PASS: FidoNet inbound echomail imported safely.
+PASS: FidoNet echomail routed by Net ID Name to the Fido drop path.
+PASS: Zer0Net echomail routed by Net ID Name to the Zer0 drop path.
+PASS: Each link used its own local AKA, hub, OUTDIR, and password state.
+PASS: Zer0Net outbound used SEEN-BY: 1503/3 1423/0 and PATH: 1503/3.
+PASS: Fido same-net outbound retained SEEN-BY: 105/46 81.
+PASS: FidoNet NetMail and NET105CHAT echomail shared one valid Fido bundle.
+PASS: NetMail completed end-to-end delivery from 1:105/46 to 1:105/44.
+PASS: Zer0Net packet password bytes were empty as required.
+PASS: Live Zer0Net inbound accepted a large packet containing 257 messages.
+PASS: Zer0Net messages imported into their configured Spitfire conferences.
+PASS: A returned local MSGID was detected as a duplicate and skipped safely.
+PASS: A later live Zer0Net return message imported successfully.
+PASS: A caller on node 1 caused -scan to wait and recheck every 10 seconds.
+PASS: A second -scan was rejected by the existing SFTOSS.BSY owner lock.
+PASS: The waiting run aborted safely after five minutes with no export.
+PASS: After the caller logged off, the next scan exported waiting mail normally.
+PASS: Subsequent automated toss and scan cycles continued without route leakage.
+
+Beta 1 rebuild note:
+The public executable was rebuilt only to change the internal build label from
+"Test Build 4" to "Beta 1". No operational logic changed. Full static and
+reproducible-build tests passed. A normal Windows launch and -check should be
+performed before replacing an established production executable.

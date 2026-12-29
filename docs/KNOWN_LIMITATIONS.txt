@@ -1,0 +1,25 @@
+SFToss32 v1.07 Beta 2 - Known Limitations
+=========================================
+
+* Outbound delivery uses one normal mailer drop directory per link. Traditional
+  Binkley .FLO trees and FrontDoor/d'Bridge output modes are not implemented.
+* ZIP entries using streaming/data-descriptor mode are not supported.
+* UNKNOWN messages retry only after the AREA exists uniquely in SFMCONF.DAT and
+  exactly one named CFG link.
+* Legacy flat single-link CFG files cannot contain AREA or NETMAILZONE lines.
+* A no-password link must omit PKTPW completely. A present but empty PKTPW line
+  is an intentional configuration error.
+* Process discovery is local. Shared SFWHOSON.DAT and SFTOSS.BSY provide the
+  file-based safety checks visible to the computer running SFToss32.
+* Recovery requires the exact CP1252 2 designation, at least two spaces
+  and nonblank printable ASCII text. Control or high bytes in that candidate
+  cause rejection. Other CHRS values still use the original 31-byte limit.
+  A missing break in another short header may still hide text.
+* This is a line-break repair. It does not add CP1252 character conversion.
+* Body preflight prevents partial imports from malformed bodies. A later
+  I/O failure can still leave committed mail. Duplicate detection needs a
+  MSGID and the matching conference .SIG history.
+* Beta 2 needs fresh field tests on 32-bit XP SP2, Windows 7 SP1 and Windows
+  10. The Windows 7 results for Test Build 4 are historical.
+* ANSI/ASCII activity-statistics displays are a future enhancement and are not
+  part of this release.

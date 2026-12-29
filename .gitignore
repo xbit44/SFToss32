@@ -1,0 +1,17 @@
+/SFTOSS32.EXE
+/SFTOSS32.CFG
+/TOSSER.LOG
+/UNKNOWN/
+/source/bin/
+/source/build/
+__pycache__/
+*.pyc
+*.BSY
+*.PKT
+*.MSG
+*.SIG
+*.DAT
+*.PTR
+*.IDX
+*.ZIP
+*.zip

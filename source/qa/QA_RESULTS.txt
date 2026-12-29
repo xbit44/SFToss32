@@ -1,0 +1,52 @@
+SFToss32 v1.07 Beta 2 - December 29, 2026
+=========================================
+
+Release EXE SHA-256
+d11d9547d1da93516b00d69518f10c001e06ef4fba2f252306f2b566d643759d
+
+BUILD AND HOST REGRESSIONS
+--------------------------
+
+* The Win32 build passed with Clang and LLD 17.0.6, warnings as errors.
+  The largest reported static stack frame was 2572 bytes (limit 3072).
+* PE32 i386 console, Windows 5.01 headers, standard sections, relocations,
+  DEP/NX, KERNEL32.DLL and MSVCRT.DLL only. The thunk and instruction
+  checks passed.
+* Command-line parsing, 12 raw-DEFLATE cases and SEEN-BY tests passed.
+* ASan and UBSan passed for the SEEN-BY and CHRS harnesses. CHRS cases
+  covered 1 through 160 printable characters, leading/trailing spaces,
+  31/32 bytes, the reported 68-byte example, the 64 KiB line limit, UTF-8,
+  normal CP1252, unknown overlong fields, controls and high bytes.
+* The host GCC build warns about an existing outbound parent MSGID copy
+  into 64 bytes. Long outbound reply IDs remain a separate limitation.
+
+WINDOWS EXECUTABLE TESTS
+------------------------
+
+Synthetic mail on x64 Windows build 26300 with the 32-bit release program.
+
+* Short and long joined lines produced the same PTR, DAT, IDX and SIG files
+  as correctly separated input. Indentation and reply threading matched.
+* Raw packet and two-entry ZIP retries with a later rejected CHRS did not
+  append the earlier no-ID message. Corrected input imported it once.
+* Blocking the processed directory forced a move failure after two writes.
+  Retry skipped both known MSGIDs and left all four message files unchanged.
+* UNKNOWN remapping, destination, link, password and existing instance lock
+  checks passed. A scan of imported messages produced no outbound mail.
+* A legacy CFG exported a synthetic post once. The second scan queued no
+  mail, and a return packet with the exported MSGID was skipped.
+* The original Beta 1 EXE lost short text and left two generated bundles
+  with three bad messages in inbound. Beta 2 skipped 58 previously saved
+  IDs and imported the missing three. A fresh Beta 2 import matched all
+  four files from Beta 1 with correctly separated input.
+
+BOUNDARIES
+----------
+
+A replay of a previously written no-ID message creates another copy. This
+was verified. Preflight protects against body rejection before writes. It
+does not roll back an entire bundle after a disk or move failure.
+
+No original field mail was used. Beta 2 still needs independent 32-bit XP,
+Windows 7 and Windows 10 tests and live network confirmation. Historical
+field results in BETA1_FIELD_RESULTS.txt apply to the earlier code.

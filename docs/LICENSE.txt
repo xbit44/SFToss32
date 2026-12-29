@@ -1,0 +1,15 @@
+SFToss32 Beta Distribution Notice
+=================================
+
+No separate open-source license has been selected for SFToss32 in this package.
+The executable, source, build material, and documentation are supplied for
+Spitfire preservation, beta testing, verification, and archival transparency.
+
+Do not infer MIT, GPL, public-domain, or other reuse rights merely because source
+code is included.
+
+Third-party names are used only to identify compatible software and formats.
+Spitfire, iREX, FidoNet, Zer0Net, and other named products or networks remain the
+property of their respective owners or communities. SFToss32 is an independent
+preservation utility and is not represented as an official product of those
+parties.

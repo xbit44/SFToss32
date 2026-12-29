@@ -1,0 +1,11 @@
+SFToss32 v1.07 Test Build 4 - Node and Instance Lock Field Record
+=================================================================
+
+* Node 1 was active with a real caller.
+* -scan detected the active SFWHOSON.DAT record and rechecked every 10 seconds.
+* A second -scan read the first process's SFTOSS.BSY ownership record and
+  aborted instead of starting a concurrent message-base operation.
+* The first run waited five minutes, then aborted because node 1 remained busy.
+* No messages were queued, published or committed during the blocked run.
+* After the caller logged off, a later -scan saw all 256 node records idle and
+  exported the waiting FidoNet NetMail and echomail successfully.
