@@ -1,5 +1,9 @@
 # SFToss32 v1.07 Beta 2
 
+> For future builds, use the [XP build procedure](source/xp/README.md)
+> and [Windows tests](source/BUILDING.md#future-win32-builds). The version,
+> hashes and release results below refer to the published beta.
+
 SFToss32 moves FTN Echomail, NetMail and AreaFix traffic between Spitfire v3.7
 and a mailer on 32-bit Windows. Use a single link or run multiple networks
 with separate addresses, routes and outbound directories.

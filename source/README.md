@@ -1,5 +1,9 @@
 # SFToss32 v1.07 Beta 2 Source
 
+> For future builds, use the [XP build procedure](xp/README.md)
+> and [Windows tests](BUILDING.md#future-win32-builds). The version,
+> hashes and release results below refer to the published beta.
+
 This source tree builds the executable supplied in the public Beta 2 package.
 
 ## Build identity

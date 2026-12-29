@@ -1,6 +1,39 @@
-# Building SFToss32 v1.07 Beta 2
+# Building SFToss32
 
-## Release toolchain
+## Future Win32 builds
+
+Follow the [common XP build procedure](xp/README.md). From the repository
+root with a populated LLVM cache, run the following command.
+
+```sh
+python3 -B source/xp/build.py "$HOME/sf-llvm17"
+```
+
+On a current Windows test host, replace RUN with the directory printed
+by the driver. Use PowerShell from the repository root. Compare the printed
+SHA-256 with the candidate's `build.json` before running the test.
+
+```powershell
+$candidate = '.\source\xp\out\RUN\SFTOSS32.EXE'
+Get-FileHash -LiteralPath $candidate -Algorithm SHA256
+python -B source\tests\test_windows.py $candidate
+```
+
+The driver keeps the stack, PE, stdcall, command-line, DEFLATE, SEEN-BY
+and CHRS checks. It runs `sh tests/run_all.sh --test-built` on the new
+build. Running `sh tests/run_all.sh` without arguments still rebuilds and
+checks the exact historical Beta 2 digest.
+
+On XP, follow the [field plan](qa/V1.07_BETA2_VALIDATION_PLAN.txt) with
+isolated test mail. Check joined CHRS lines, a rejected retry, duplicate
+MSGIDs, the outbound scan and the final `-check`.
+
+Keep the XP test record for the exact candidate. The following notes
+describe the published beta. Use its tag to recover its original build tree.
+
+## Reference for SFToss32 v1.07 Beta 2
+
+### Release toolchain
 
 The release was cross-compiled on Ubuntu 20.04 x86-64 in WSL with the
 [LLVM Ubuntu packages](https://apt.llvm.org/) for focal.

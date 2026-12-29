@@ -1,0 +1,22 @@
+{
+  "clang-17.deb": {
+    "sha256": "03e52b1aaff76f878782ffc92bc4e45ba3b60049753536278bcbb77092d9aecd",
+    "url": "https://apt.llvm.org/focal/pool/main/l/llvm-toolchain-17/clang-17_17.0.6~++20231208085846+6009708b4367-1~exp1~20231208085949.74_amd64.deb"
+  },
+  "libclang-cpp17.deb": {
+    "sha256": "c46a350a8bd4af20de8c15387d7ec4b18c79d0217816208505430357590bc1a4",
+    "url": "https://apt.llvm.org/focal/pool/main/l/llvm-toolchain-17/libclang-cpp17_17.0.6~++20231208085846+6009708b4367-1~exp1~20231208085949.74_amd64.deb"
+  },
+  "libllvm17.deb": {
+    "sha256": "425447e5e245f008b99fa4f8821b1c2b68fa8592d2f77b27b759f74ae2c5cfc7",
+    "url": "https://apt.llvm.org/focal/pool/main/l/llvm-toolchain-17/libllvm17_17.0.6~++20231208085846+6009708b4367-1~exp1~20231208085949.74_amd64.deb"
+  },
+  "lld-17.deb": {
+    "sha256": "bbd4f5e66e3d6b3af3b2746a7fc7602a5f23c8af1d5c5a7a259d0293bd1b2c81",
+    "url": "https://apt.llvm.org/focal/pool/main/l/llvm-toolchain-17/lld-17_17.0.6~++20231208085846+6009708b4367-1~exp1~20231208085949.74_amd64.deb"
+  },
+  "llvm-17.deb": {
+    "sha256": "f2248e6a80ba3007c3375fb34871fc658f6ca72bc0f29a282d735f6c3b269cb2",
+    "url": "https://apt.llvm.org/focal/pool/main/l/llvm-toolchain-17/llvm-17_17.0.6~++20231208085846+6009708b4367-1~exp1~20231208085949.74_amd64.deb"
+  }
+}
